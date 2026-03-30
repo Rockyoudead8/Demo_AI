@@ -1,0 +1,96 @@
+## Intelligent Stock Trading System - Configuration
+## SRS Ref: Section 4 (FR1-FR14), Section 5 (NFR1-NFR9)
+
+project:
+  seed: 42
+  timezone: "UTC"
+  log_level: "INFO"
+
+data:
+  ## SRS Ref: FR1 - Load Stock Data
+  default_symbols: ["RELIANCE.NS", "TCS.NS", "INFY.NS"]
+  default_period: "2y"
+  default_interval: "1d"
+  csv_cache_dir: "project/data"
+
+features:
+  ## SRS Ref: FR2 - Compute Technical Indicators
+  rsi_window: 14
+  ema_windows: [12, 26]
+  atr_window: 14
+  bollinger_window: 20
+  bollinger_std: 2.0
+
+news:
+  ## SRS Ref: FR3 - Fetch News Headlines
+  provider: "newsapi"
+  newsapi_env_var: "NEWSAPI_KEY"   # SRS Ref: NFR7 - Security
+  page_size: 20
+  language: "en"
+  sort_by: "publishedAt"
+  cache_ttl_minutes: 60            # SRS Ref: NFR9 - Data Freshness
+
+sentiment:
+  ## SRS Ref: FR4 - Perform Sentiment Analysis
+  model_name: "ProsusAI/finbert"
+  device: "auto"   # "auto" | "cpu" | "cuda"
+  batch_size: 16
+
+env:
+  ## SRS Ref: FR6 - Initialize RL Environment
+  initial_cash: 10000.0
+  max_position_fraction: 0.10   # SRS Ref: FR9 - Risk Management
+  max_trades_per_day: 5         # SRS Ref: FR9 - Risk Management (overtrading)
+  overtrading_penalty: 0.001
+  hold_trend_reward: 0.0005
+  risk_penalty_lambda: 0.00001
+
+risk:
+  ## SRS Ref: FR9 - Risk Management
+  stop_loss_pct: 0.05
+  max_drawdown_pct: 0.15
+  position_limit_fraction: 0.10
+
+training:
+  ## SRS Ref: FR7 - Train RL Agents
+  total_timesteps: 100000
+  train_split: 0.8
+  sb3:
+    ppo:
+      learning_rate: 0.0003
+      n_steps: 2048
+      batch_size: 64
+    dqn:
+      learning_rate: 0.0001
+      buffer_size: 100000
+      learning_starts: 1000
+      batch_size: 64
+      train_freq: 4
+      target_update_interval: 1000
+      exploration_fraction: 0.1
+      exploration_final_eps: 0.05
+    a2c:
+      learning_rate: 0.0007
+      n_steps: 5
+    ddpg:
+      learning_rate: 0.001
+
+ensemble:
+  ## SRS Ref: FR8 - Ensemble Prediction
+  weights:
+    ppo: 0.30
+    dqn: 0.20
+    ddqn: 0.20
+    ddpg: 0.15
+    a2c: 0.15
+
+alerts:
+  ## SRS Ref: FR14 - Alert System
+  enabled: false
+  method: "console"   # "console" | "email" (basic)
+  email:
+    smtp_host_env_var: "SMTP_HOST"
+    smtp_port: 587
+    smtp_user_env_var: "SMTP_USER"
+    smtp_pass_env_var: "SMTP_PASS"
+    to_email_env_var: "ALERT_TO_EMAIL"

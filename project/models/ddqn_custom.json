@@ -1,0 +1,16 @@
+{
+  "obs_dim": 9,
+  "n_actions": 3,
+  "cfg": {
+    "gamma": 0.99,
+    "lr": 0.001,
+    "batch_size": 64,
+    "buffer_size": 100000,
+    "learning_starts": 1000,
+    "train_freq": 4,
+    "target_update_interval": 1000,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_steps": 50000
+  }
+}

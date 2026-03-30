@@ -1,0 +1,20 @@
+2026-03-30 22:37:29,221 | INFO | trading_system | Fetching RELIANCE.NS via yfinance (period=2y interval=1d)
+2026-03-30 22:37:40,271 | INFO | trading_system | Fetching RELIANCE.NS via yfinance (period=2y interval=1d)
+2026-03-30 22:43:39,775 | INFO | trading_system | Fetching RELIANCE.NS via yfinance (period=2y interval=1d)
+2026-03-30 22:46:29,472 | INFO | trading_system | Fetching RELIANCE.NS via yfinance (period=2y interval=1d)
+2026-03-30 22:52:39,449 | INFO | trading_system | Fetching RELIANCE.NS via yfinance (period=2y interval=1d)
+2026-03-30 22:58:08,684 | INFO | trading_system | Sentiment score for RELIANCE.NS at 2026-03-30T17:28:08.684229+00:00: 0.0000
+2026-03-30 22:58:08,685 | INFO | trading_system | Built env for RELIANCE.NS with sentiment=0.0000 and 470 rows
+2026-03-30 22:58:08,689 | INFO | trading_system | Training SB3 DQN for 100000 timesteps
+2026-03-30 22:58:29,068 | INFO | trading_system | Saved SB3 DQN to project/models/dqn_sb3.zip
+2026-03-30 22:58:29,068 | INFO | trading_system | Training custom Double DQN for 100000 timesteps
+2026-03-30 22:58:44,741 | INFO | trading_system | Saved DDQN to project/models/ddqn_custom.(pt/json); metrics={'episodes': 213.0, 'mean_loss': 1.2931415562414192, 'eval_return_mean': 0.0}
+2026-03-30 23:04:37,639 | INFO | trading_system | Fetching RELIANCE.NS via yfinance (period=2y interval=1d)
+2026-03-30 23:04:45,958 | INFO | trading_system | Sentiment score for RELIANCE.NS at 2026-03-30T17:34:45.958032+00:00: 0.0000
+2026-03-30 23:04:45,958 | INFO | trading_system | Built env for RELIANCE.NS with sentiment=0.0000 and 470 rows
+2026-03-30 23:04:45,958 | INFO | trading_system | Training PPO for 100000 timesteps
+2026-03-30 23:05:13,581 | INFO | trading_system | Training A2C for 100000 timesteps
+2026-03-30 23:05:42,796 | INFO | trading_system | Training DDPG (wrapped) for 100000 timesteps
+2026-03-30 23:10:35,914 | INFO | trading_system | Saved PPO/A2C/DDPG models under project/models/
+2026-03-30 23:18:34,431 | INFO | trading_system | Fetching RELIANCE.NS via yfinance (period=2y interval=1d)
+2026-03-30 23:18:42,080 | INFO | trading_system | Sentiment score for RELIANCE.NS at 2026-03-30T17:48:42.080665+00:00: 0.0000
